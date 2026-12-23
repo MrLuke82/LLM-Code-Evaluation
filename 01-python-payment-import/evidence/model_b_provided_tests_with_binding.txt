@@ -1,0 +1,9 @@
+test_applies_valid_payments_and_preserves_case_and_inputs (test_payments.TestApplyPayments.test_applies_valid_payments_and_preserves_case_and_inputs) ... ok
+test_rejects_conflicting_duplicates_without_mutating_ledger (test_payments.TestApplyPayments.test_rejects_conflicting_duplicates_without_mutating_ledger) ... ok
+test_rejects_missing_fields_and_invalid_values_atomically (test_payments.TestApplyPayments.test_rejects_missing_fields_and_invalid_values_atomically) ... ok
+test_skips_matching_duplicates_in_ledger_and_batch (test_payments.TestApplyPayments.test_skips_matching_duplicates_in_ledger_and_batch) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK

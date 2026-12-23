@@ -1,0 +1,5 @@
+Python: 3.14.4
+model_a precision: 28 total: 123456.79 exact: True
+model_a precision: 4 total: 1.235E+5 exact: False
+model_b precision: 28 total: 123456.79 exact: True
+model_b precision: 4 total: 1.235E+5 exact: False

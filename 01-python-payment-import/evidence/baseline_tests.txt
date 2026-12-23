@@ -1,0 +1,535 @@
+test_amount_bounds (__main__.PaymentImportTests.test_amount_bounds) ... 
+  test_amount_bounds (__main__.PaymentImportTests.test_amount_bounds) (amount='0') ... FAIL
+  test_amount_bounds (__main__.PaymentImportTests.test_amount_bounds) (amount='0.00') ... FAIL
+  test_amount_bounds (__main__.PaymentImportTests.test_amount_bounds) (amount='1000000') ... FAIL
+  test_amount_bounds (__main__.PaymentImportTests.test_amount_bounds) (amount='1000000.00') ... FAIL
+test_batch_conflict_rolls_back (__main__.PaymentImportTests.test_batch_conflict_rolls_back) ... FAIL
+test_case_sensitive_ids (__main__.PaymentImportTests.test_case_sensitive_ids) ... ok
+test_duplicate_within_batch (__main__.PaymentImportTests.test_duplicate_within_batch) ... FAIL
+test_empty_batch (__main__.PaymentImportTests.test_empty_batch) ... ok
+test_exact_decimal_total (__main__.PaymentImportTests.test_exact_decimal_total) ... ok
+test_input_rows_are_not_modified (__main__.PaymentImportTests.test_input_rows_are_not_modified) ... ok
+test_invalid_amounts (__main__.PaymentImportTests.test_invalid_amounts) ... 
+  test_invalid_amounts (__main__.PaymentImportTests.test_invalid_amounts) (amount='.50') ... FAIL
+  test_invalid_amounts (__main__.PaymentImportTests.test_invalid_amounts) (amount='5.') ... FAIL
+  test_invalid_amounts (__main__.PaymentImportTests.test_invalid_amounts) (amount='5.123') ... FAIL
+  test_invalid_amounts (__main__.PaymentImportTests.test_invalid_amounts) (amount='+5') ... FAIL
+  test_invalid_amounts (__main__.PaymentImportTests.test_invalid_amounts) (amount='-5') ... FAIL
+  test_invalid_amounts (__main__.PaymentImportTests.test_invalid_amounts) (amount='1e2') ... FAIL
+  test_invalid_amounts (__main__.PaymentImportTests.test_invalid_amounts) (amount='1_00') ... FAIL
+  test_invalid_amounts (__main__.PaymentImportTests.test_invalid_amounts) (amount='１') ... FAIL
+  test_invalid_amounts (__main__.PaymentImportTests.test_invalid_amounts) (amount='5\n') ... FAIL
+  test_invalid_amounts (__main__.PaymentImportTests.test_invalid_amounts) (amount=' 5') ... FAIL
+  test_invalid_amounts (__main__.PaymentImportTests.test_invalid_amounts) (amount='5 ') ... FAIL
+  test_invalid_amounts (__main__.PaymentImportTests.test_invalid_amounts) (amount='NaN') ... FAIL
+  test_invalid_amounts (__main__.PaymentImportTests.test_invalid_amounts) (amount='Infinity') ... FAIL
+  test_invalid_amounts (__main__.PaymentImportTests.test_invalid_amounts) (amount=None) ... ERROR
+  test_invalid_amounts (__main__.PaymentImportTests.test_invalid_amounts) (amount=5) ... FAIL
+  test_invalid_amounts (__main__.PaymentImportTests.test_invalid_amounts) (amount=5.0) ... FAIL
+  test_invalid_amounts (__main__.PaymentImportTests.test_invalid_amounts) (amount=Decimal('5')) ... FAIL
+test_invalid_ids (__main__.PaymentImportTests.test_invalid_ids) ... 
+  test_invalid_ids (__main__.PaymentImportTests.test_invalid_ids) (tid='') ... FAIL
+  test_invalid_ids (__main__.PaymentImportTests.test_invalid_ids) (tid=' x') ... FAIL
+  test_invalid_ids (__main__.PaymentImportTests.test_invalid_ids) (tid='x ') ... FAIL
+  test_invalid_ids (__main__.PaymentImportTests.test_invalid_ids) (tid=42) ... FAIL
+  test_invalid_ids (__main__.PaymentImportTests.test_invalid_ids) (tid=None) ... FAIL
+  test_invalid_ids (__main__.PaymentImportTests.test_invalid_ids) (tid=False) ... FAIL
+test_maximum_batch_size (__main__.PaymentImportTests.test_maximum_batch_size) ... ok
+test_missing_fields (__main__.PaymentImportTests.test_missing_fields) ... 
+  test_missing_fields (__main__.PaymentImportTests.test_missing_fields) (row={'transaction_id': 'x'}) ... ERROR
+  test_missing_fields (__main__.PaymentImportTests.test_missing_fields) (row={'amount': '5'}) ... ERROR
+test_prior_conflict_rolls_back (__main__.PaymentImportTests.test_prior_conflict_rolls_back) ... FAIL
+test_replay_of_prior_payment (__main__.PaymentImportTests.test_replay_of_prior_payment) ... FAIL
+test_valid_amount_forms (__main__.PaymentImportTests.test_valid_amount_forms) ... ok
+
+======================================================================
+ERROR: test_invalid_amounts (__main__.PaymentImportTests.test_invalid_amounts) (amount=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 86, in test_invalid_amounts
+    self.assert_rejected([
+    ~~~~~~~~~~~~~~~~~~~~^^
+        payment("new", "2"), payment("bad", amount)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ])
+    ^^
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 27, in assert_rejected
+    apply_payments(ledger, rows)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/baseline/payments.py", line 8, in apply_payments
+    amount = Decimal(row["amount"])
+TypeError: conversion from NoneType to Decimal is not supported
+
+======================================================================
+ERROR: test_missing_fields (__main__.PaymentImportTests.test_missing_fields) (row={'transaction_id': 'x'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 71, in test_missing_fields
+    self.assert_rejected([payment("new", "2"), row])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 27, in assert_rejected
+    apply_payments(ledger, rows)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/baseline/payments.py", line 8, in apply_payments
+    amount = Decimal(row["amount"])
+                     ~~~^^^^^^^^^^
+KeyError: 'amount'
+
+======================================================================
+ERROR: test_missing_fields (__main__.PaymentImportTests.test_missing_fields) (row={'amount': '5'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 71, in test_missing_fields
+    self.assert_rejected([payment("new", "2"), row])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 27, in assert_rejected
+    apply_payments(ledger, rows)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/baseline/payments.py", line 7, in apply_payments
+    transaction_id = row["transaction_id"]
+                     ~~~^^^^^^^^^^^^^^^^^^
+KeyError: 'transaction_id'
+
+======================================================================
+FAIL: test_amount_bounds (__main__.PaymentImportTests.test_amount_bounds) (amount='0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 98, in test_amount_bounds
+    self.assert_rejected([
+    ~~~~~~~~~~~~~~~~~~~~^^
+        payment("new", "2"), payment("bad", amount)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ])
+    ^^
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 26, in assert_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_amount_bounds (__main__.PaymentImportTests.test_amount_bounds) (amount='0.00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 98, in test_amount_bounds
+    self.assert_rejected([
+    ~~~~~~~~~~~~~~~~~~~~^^
+        payment("new", "2"), payment("bad", amount)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ])
+    ^^
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 26, in assert_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_amount_bounds (__main__.PaymentImportTests.test_amount_bounds) (amount='1000000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 98, in test_amount_bounds
+    self.assert_rejected([
+    ~~~~~~~~~~~~~~~~~~~~^^
+        payment("new", "2"), payment("bad", amount)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ])
+    ^^
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 26, in assert_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_amount_bounds (__main__.PaymentImportTests.test_amount_bounds) (amount='1000000.00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 98, in test_amount_bounds
+    self.assert_rejected([
+    ~~~~~~~~~~~~~~~~~~~~^^
+        payment("new", "2"), payment("bad", amount)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ])
+    ^^
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 26, in assert_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_batch_conflict_rolls_back (__main__.PaymentImportTests.test_batch_conflict_rolls_back)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 66, in test_batch_conflict_rolls_back
+    self.assert_rejected([payment("new", "2"), payment("new", "3")])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 26, in assert_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_duplicate_within_batch (__main__.PaymentImportTests.test_duplicate_within_batch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 59, in test_duplicate_within_batch
+    self.assertEqual(apply_payments(ledger, rows), Decimal("1.50"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Decimal('3.00') != Decimal('1.50')
+
+======================================================================
+FAIL: test_invalid_amounts (__main__.PaymentImportTests.test_invalid_amounts) (amount='.50')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 86, in test_invalid_amounts
+    self.assert_rejected([
+    ~~~~~~~~~~~~~~~~~~~~^^
+        payment("new", "2"), payment("bad", amount)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ])
+    ^^
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 26, in assert_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_amounts (__main__.PaymentImportTests.test_invalid_amounts) (amount='5.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 86, in test_invalid_amounts
+    self.assert_rejected([
+    ~~~~~~~~~~~~~~~~~~~~^^
+        payment("new", "2"), payment("bad", amount)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ])
+    ^^
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 26, in assert_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_amounts (__main__.PaymentImportTests.test_invalid_amounts) (amount='5.123')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 86, in test_invalid_amounts
+    self.assert_rejected([
+    ~~~~~~~~~~~~~~~~~~~~^^
+        payment("new", "2"), payment("bad", amount)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ])
+    ^^
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 26, in assert_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_amounts (__main__.PaymentImportTests.test_invalid_amounts) (amount='+5')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 86, in test_invalid_amounts
+    self.assert_rejected([
+    ~~~~~~~~~~~~~~~~~~~~^^
+        payment("new", "2"), payment("bad", amount)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ])
+    ^^
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 26, in assert_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_amounts (__main__.PaymentImportTests.test_invalid_amounts) (amount='-5')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 86, in test_invalid_amounts
+    self.assert_rejected([
+    ~~~~~~~~~~~~~~~~~~~~^^
+        payment("new", "2"), payment("bad", amount)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ])
+    ^^
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 26, in assert_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_amounts (__main__.PaymentImportTests.test_invalid_amounts) (amount='1e2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 86, in test_invalid_amounts
+    self.assert_rejected([
+    ~~~~~~~~~~~~~~~~~~~~^^
+        payment("new", "2"), payment("bad", amount)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ])
+    ^^
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 26, in assert_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_amounts (__main__.PaymentImportTests.test_invalid_amounts) (amount='1_00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 86, in test_invalid_amounts
+    self.assert_rejected([
+    ~~~~~~~~~~~~~~~~~~~~^^
+        payment("new", "2"), payment("bad", amount)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ])
+    ^^
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 26, in assert_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_amounts (__main__.PaymentImportTests.test_invalid_amounts) (amount='１')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 86, in test_invalid_amounts
+    self.assert_rejected([
+    ~~~~~~~~~~~~~~~~~~~~^^
+        payment("new", "2"), payment("bad", amount)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ])
+    ^^
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 26, in assert_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_amounts (__main__.PaymentImportTests.test_invalid_amounts) (amount='5\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 86, in test_invalid_amounts
+    self.assert_rejected([
+    ~~~~~~~~~~~~~~~~~~~~^^
+        payment("new", "2"), payment("bad", amount)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ])
+    ^^
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 26, in assert_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_amounts (__main__.PaymentImportTests.test_invalid_amounts) (amount=' 5')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 86, in test_invalid_amounts
+    self.assert_rejected([
+    ~~~~~~~~~~~~~~~~~~~~^^
+        payment("new", "2"), payment("bad", amount)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ])
+    ^^
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 26, in assert_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_amounts (__main__.PaymentImportTests.test_invalid_amounts) (amount='5 ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 86, in test_invalid_amounts
+    self.assert_rejected([
+    ~~~~~~~~~~~~~~~~~~~~^^
+        payment("new", "2"), payment("bad", amount)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ])
+    ^^
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 26, in assert_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_amounts (__main__.PaymentImportTests.test_invalid_amounts) (amount='NaN')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 86, in test_invalid_amounts
+    self.assert_rejected([
+    ~~~~~~~~~~~~~~~~~~~~^^
+        payment("new", "2"), payment("bad", amount)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ])
+    ^^
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 26, in assert_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_amounts (__main__.PaymentImportTests.test_invalid_amounts) (amount='Infinity')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 86, in test_invalid_amounts
+    self.assert_rejected([
+    ~~~~~~~~~~~~~~~~~~~~^^
+        payment("new", "2"), payment("bad", amount)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ])
+    ^^
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 26, in assert_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_amounts (__main__.PaymentImportTests.test_invalid_amounts) (amount=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 86, in test_invalid_amounts
+    self.assert_rejected([
+    ~~~~~~~~~~~~~~~~~~~~^^
+        payment("new", "2"), payment("bad", amount)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ])
+    ^^
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 26, in assert_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_amounts (__main__.PaymentImportTests.test_invalid_amounts) (amount=5.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 86, in test_invalid_amounts
+    self.assert_rejected([
+    ~~~~~~~~~~~~~~~~~~~~^^
+        payment("new", "2"), payment("bad", amount)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ])
+    ^^
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 26, in assert_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_amounts (__main__.PaymentImportTests.test_invalid_amounts) (amount=Decimal('5'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 86, in test_invalid_amounts
+    self.assert_rejected([
+    ~~~~~~~~~~~~~~~~~~~~^^
+        payment("new", "2"), payment("bad", amount)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ])
+    ^^
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 26, in assert_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_ids (__main__.PaymentImportTests.test_invalid_ids) (tid='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 76, in test_invalid_ids
+    self.assert_rejected([payment("new", "2"), payment(tid, "5")])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 26, in assert_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_ids (__main__.PaymentImportTests.test_invalid_ids) (tid=' x')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 76, in test_invalid_ids
+    self.assert_rejected([payment("new", "2"), payment(tid, "5")])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 26, in assert_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_ids (__main__.PaymentImportTests.test_invalid_ids) (tid='x ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 76, in test_invalid_ids
+    self.assert_rejected([payment("new", "2"), payment(tid, "5")])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 26, in assert_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_ids (__main__.PaymentImportTests.test_invalid_ids) (tid=42)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 76, in test_invalid_ids
+    self.assert_rejected([payment("new", "2"), payment(tid, "5")])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 26, in assert_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_ids (__main__.PaymentImportTests.test_invalid_ids) (tid=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 76, in test_invalid_ids
+    self.assert_rejected([payment("new", "2"), payment(tid, "5")])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 26, in assert_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_ids (__main__.PaymentImportTests.test_invalid_ids) (tid=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 76, in test_invalid_ids
+    self.assert_rejected([payment("new", "2"), payment(tid, "5")])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 26, in assert_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_prior_conflict_rolls_back (__main__.PaymentImportTests.test_prior_conflict_rolls_back)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 63, in test_prior_conflict_rolls_back
+    self.assert_rejected([payment("new", "2"), payment("old", "13")])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 26, in assert_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_replay_of_prior_payment (__main__.PaymentImportTests.test_replay_of_prior_payment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/independent_tests.py", line 50, in test_replay_of_prior_payment
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        apply_payments(ledger, [payment("old", "12")]), Decimal("0")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Decimal('12.00') != Decimal('0')
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.015s
+
+FAILED (failures=30, errors=3)
+Exit code: 1

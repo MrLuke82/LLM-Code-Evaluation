@@ -1,0 +1,176 @@
+test_applies_valid_payments_and_preserves_case_and_inputs (test_payments.TestApplyPayments.test_applies_valid_payments_and_preserves_case_and_inputs) ... ERROR
+test_rejects_conflicting_duplicates_without_mutating_ledger (test_payments.TestApplyPayments.test_rejects_conflicting_duplicates_without_mutating_ledger) ... ERROR
+test_rejects_missing_fields_and_invalid_values_atomically (test_payments.TestApplyPayments.test_rejects_missing_fields_and_invalid_values_atomically) ... 
+  test_rejects_missing_fields_and_invalid_values_atomically (test_payments.TestApplyPayments.test_rejects_missing_fields_and_invalid_values_atomically) (bad_row={'transaction_id': 'tx_missing_amount'}) ... ERROR
+  test_rejects_missing_fields_and_invalid_values_atomically (test_payments.TestApplyPayments.test_rejects_missing_fields_and_invalid_values_atomically) (bad_row={'amount': '5.00'}) ... ERROR
+  test_rejects_missing_fields_and_invalid_values_atomically (test_payments.TestApplyPayments.test_rejects_missing_fields_and_invalid_values_atomically) (bad_row={'transaction_id': '', 'amount': '5.00'}) ... ERROR
+  test_rejects_missing_fields_and_invalid_values_atomically (test_payments.TestApplyPayments.test_rejects_missing_fields_and_invalid_values_atomically) (bad_row={'transaction_id': ' tx_lead', 'amount': '5.00'}) ... ERROR
+  test_rejects_missing_fields_and_invalid_values_atomically (test_payments.TestApplyPayments.test_rejects_missing_fields_and_invalid_values_atomically) (bad_row={'transaction_id': 'tx_trail ', 'amount': '5.00'}) ... ERROR
+  test_rejects_missing_fields_and_invalid_values_atomically (test_payments.TestApplyPayments.test_rejects_missing_fields_and_invalid_values_atomically) (bad_row={'transaction_id': 'tx_zero', 'amount': '0.00'}) ... ERROR
+  test_rejects_missing_fields_and_invalid_values_atomically (test_payments.TestApplyPayments.test_rejects_missing_fields_and_invalid_values_atomically) (bad_row={'transaction_id': 'tx_neg', 'amount': '-5.00'}) ... ERROR
+  test_rejects_missing_fields_and_invalid_values_atomically (test_payments.TestApplyPayments.test_rejects_missing_fields_and_invalid_values_atomically) (bad_row={'transaction_id': 'tx_plus', 'amount': '+5.00'}) ... ERROR
+  test_rejects_missing_fields_and_invalid_values_atomically (test_payments.TestApplyPayments.test_rejects_missing_fields_and_invalid_values_atomically) (bad_row={'transaction_id': 'tx_over', 'amount': '1000000.00'}) ... ERROR
+  test_rejects_missing_fields_and_invalid_values_atomically (test_payments.TestApplyPayments.test_rejects_missing_fields_and_invalid_values_atomically) (bad_row={'transaction_id': 'tx_scale', 'amount': '5.123'}) ... ERROR
+  test_rejects_missing_fields_and_invalid_values_atomically (test_payments.TestApplyPayments.test_rejects_missing_fields_and_invalid_values_atomically) (bad_row={'transaction_id': 'tx_lead_dot', 'amount': '.50'}) ... ERROR
+  test_rejects_missing_fields_and_invalid_values_atomically (test_payments.TestApplyPayments.test_rejects_missing_fields_and_invalid_values_atomically) (bad_row={'transaction_id': 'tx_trail_dot', 'amount': '5.'}) ... ERROR
+  test_rejects_missing_fields_and_invalid_values_atomically (test_payments.TestApplyPayments.test_rejects_missing_fields_and_invalid_values_atomically) (bad_row={'transaction_id': 'tx_sci', 'amount': '1e2'}) ... ERROR
+  test_rejects_missing_fields_and_invalid_values_atomically (test_payments.TestApplyPayments.test_rejects_missing_fields_and_invalid_values_atomically) (bad_row={'transaction_id': 'tx_type', 'amount': Decimal('5.00')}) ... ERROR
+test_skips_matching_duplicates_in_ledger_and_batch (test_payments.TestApplyPayments.test_skips_matching_duplicates_in_ledger_and_batch) ... ERROR
+
+======================================================================
+ERROR: test_applies_valid_payments_and_preserves_case_and_inputs (test_payments.TestApplyPayments.test_applies_valid_payments_and_preserves_case_and_inputs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/model_b/test_payments.py", line 17, in test_applies_valid_payments_and_preserves_case_and_inputs
+    added_total = apply_payments(ledger, rows)
+                  ^^^^^^^^^^^^^^
+NameError: name 'apply_payments' is not defined
+
+======================================================================
+ERROR: test_rejects_conflicting_duplicates_without_mutating_ledger (test_payments.TestApplyPayments.test_rejects_conflicting_duplicates_without_mutating_ledger)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/model_b/test_payments.py", line 53, in test_rejects_conflicting_duplicates_without_mutating_ledger
+    apply_payments(
+    ^^^^^^^^^^^^^^
+NameError: name 'apply_payments' is not defined
+
+======================================================================
+ERROR: test_rejects_missing_fields_and_invalid_values_atomically (test_payments.TestApplyPayments.test_rejects_missing_fields_and_invalid_values_atomically) (bad_row={'transaction_id': 'tx_missing_amount'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/model_b/test_payments.py", line 97, in test_rejects_missing_fields_and_invalid_values_atomically
+    apply_payments(ledger, batch)
+    ^^^^^^^^^^^^^^
+NameError: name 'apply_payments' is not defined
+
+======================================================================
+ERROR: test_rejects_missing_fields_and_invalid_values_atomically (test_payments.TestApplyPayments.test_rejects_missing_fields_and_invalid_values_atomically) (bad_row={'amount': '5.00'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/model_b/test_payments.py", line 97, in test_rejects_missing_fields_and_invalid_values_atomically
+    apply_payments(ledger, batch)
+    ^^^^^^^^^^^^^^
+NameError: name 'apply_payments' is not defined
+
+======================================================================
+ERROR: test_rejects_missing_fields_and_invalid_values_atomically (test_payments.TestApplyPayments.test_rejects_missing_fields_and_invalid_values_atomically) (bad_row={'transaction_id': '', 'amount': '5.00'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/model_b/test_payments.py", line 97, in test_rejects_missing_fields_and_invalid_values_atomically
+    apply_payments(ledger, batch)
+    ^^^^^^^^^^^^^^
+NameError: name 'apply_payments' is not defined
+
+======================================================================
+ERROR: test_rejects_missing_fields_and_invalid_values_atomically (test_payments.TestApplyPayments.test_rejects_missing_fields_and_invalid_values_atomically) (bad_row={'transaction_id': ' tx_lead', 'amount': '5.00'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/model_b/test_payments.py", line 97, in test_rejects_missing_fields_and_invalid_values_atomically
+    apply_payments(ledger, batch)
+    ^^^^^^^^^^^^^^
+NameError: name 'apply_payments' is not defined
+
+======================================================================
+ERROR: test_rejects_missing_fields_and_invalid_values_atomically (test_payments.TestApplyPayments.test_rejects_missing_fields_and_invalid_values_atomically) (bad_row={'transaction_id': 'tx_trail ', 'amount': '5.00'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/model_b/test_payments.py", line 97, in test_rejects_missing_fields_and_invalid_values_atomically
+    apply_payments(ledger, batch)
+    ^^^^^^^^^^^^^^
+NameError: name 'apply_payments' is not defined
+
+======================================================================
+ERROR: test_rejects_missing_fields_and_invalid_values_atomically (test_payments.TestApplyPayments.test_rejects_missing_fields_and_invalid_values_atomically) (bad_row={'transaction_id': 'tx_zero', 'amount': '0.00'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/model_b/test_payments.py", line 97, in test_rejects_missing_fields_and_invalid_values_atomically
+    apply_payments(ledger, batch)
+    ^^^^^^^^^^^^^^
+NameError: name 'apply_payments' is not defined
+
+======================================================================
+ERROR: test_rejects_missing_fields_and_invalid_values_atomically (test_payments.TestApplyPayments.test_rejects_missing_fields_and_invalid_values_atomically) (bad_row={'transaction_id': 'tx_neg', 'amount': '-5.00'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/model_b/test_payments.py", line 97, in test_rejects_missing_fields_and_invalid_values_atomically
+    apply_payments(ledger, batch)
+    ^^^^^^^^^^^^^^
+NameError: name 'apply_payments' is not defined
+
+======================================================================
+ERROR: test_rejects_missing_fields_and_invalid_values_atomically (test_payments.TestApplyPayments.test_rejects_missing_fields_and_invalid_values_atomically) (bad_row={'transaction_id': 'tx_plus', 'amount': '+5.00'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/model_b/test_payments.py", line 97, in test_rejects_missing_fields_and_invalid_values_atomically
+    apply_payments(ledger, batch)
+    ^^^^^^^^^^^^^^
+NameError: name 'apply_payments' is not defined
+
+======================================================================
+ERROR: test_rejects_missing_fields_and_invalid_values_atomically (test_payments.TestApplyPayments.test_rejects_missing_fields_and_invalid_values_atomically) (bad_row={'transaction_id': 'tx_over', 'amount': '1000000.00'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/model_b/test_payments.py", line 97, in test_rejects_missing_fields_and_invalid_values_atomically
+    apply_payments(ledger, batch)
+    ^^^^^^^^^^^^^^
+NameError: name 'apply_payments' is not defined
+
+======================================================================
+ERROR: test_rejects_missing_fields_and_invalid_values_atomically (test_payments.TestApplyPayments.test_rejects_missing_fields_and_invalid_values_atomically) (bad_row={'transaction_id': 'tx_scale', 'amount': '5.123'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/model_b/test_payments.py", line 97, in test_rejects_missing_fields_and_invalid_values_atomically
+    apply_payments(ledger, batch)
+    ^^^^^^^^^^^^^^
+NameError: name 'apply_payments' is not defined
+
+======================================================================
+ERROR: test_rejects_missing_fields_and_invalid_values_atomically (test_payments.TestApplyPayments.test_rejects_missing_fields_and_invalid_values_atomically) (bad_row={'transaction_id': 'tx_lead_dot', 'amount': '.50'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/model_b/test_payments.py", line 97, in test_rejects_missing_fields_and_invalid_values_atomically
+    apply_payments(ledger, batch)
+    ^^^^^^^^^^^^^^
+NameError: name 'apply_payments' is not defined
+
+======================================================================
+ERROR: test_rejects_missing_fields_and_invalid_values_atomically (test_payments.TestApplyPayments.test_rejects_missing_fields_and_invalid_values_atomically) (bad_row={'transaction_id': 'tx_trail_dot', 'amount': '5.'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/model_b/test_payments.py", line 97, in test_rejects_missing_fields_and_invalid_values_atomically
+    apply_payments(ledger, batch)
+    ^^^^^^^^^^^^^^
+NameError: name 'apply_payments' is not defined
+
+======================================================================
+ERROR: test_rejects_missing_fields_and_invalid_values_atomically (test_payments.TestApplyPayments.test_rejects_missing_fields_and_invalid_values_atomically) (bad_row={'transaction_id': 'tx_sci', 'amount': '1e2'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/model_b/test_payments.py", line 97, in test_rejects_missing_fields_and_invalid_values_atomically
+    apply_payments(ledger, batch)
+    ^^^^^^^^^^^^^^
+NameError: name 'apply_payments' is not defined
+
+======================================================================
+ERROR: test_rejects_missing_fields_and_invalid_values_atomically (test_payments.TestApplyPayments.test_rejects_missing_fields_and_invalid_values_atomically) (bad_row={'transaction_id': 'tx_type', 'amount': Decimal('5.00')})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/model_b/test_payments.py", line 97, in test_rejects_missing_fields_and_invalid_values_atomically
+    apply_payments(ledger, batch)
+    ^^^^^^^^^^^^^^
+NameError: name 'apply_payments' is not defined
+
+======================================================================
+ERROR: test_skips_matching_duplicates_in_ledger_and_batch (test_payments.TestApplyPayments.test_skips_matching_duplicates_in_ledger_and_batch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mrluke82/GitHub/LLM-Code-Evaluation/01-python-payment-import/model_b/test_payments.py", line 40, in test_skips_matching_duplicates_in_ledger_and_batch
+    added_total = apply_payments(ledger, rows)
+                  ^^^^^^^^^^^^^^
+NameError: name 'apply_payments' is not defined
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.004s
+
+FAILED (errors=17)

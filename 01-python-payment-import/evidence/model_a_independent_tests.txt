@@ -1,0 +1,20 @@
+test_amount_bounds (__main__.PaymentImportTests.test_amount_bounds) ... ok
+test_batch_conflict_rolls_back (__main__.PaymentImportTests.test_batch_conflict_rolls_back) ... ok
+test_case_sensitive_ids (__main__.PaymentImportTests.test_case_sensitive_ids) ... ok
+test_duplicate_within_batch (__main__.PaymentImportTests.test_duplicate_within_batch) ... ok
+test_empty_batch (__main__.PaymentImportTests.test_empty_batch) ... ok
+test_exact_decimal_total (__main__.PaymentImportTests.test_exact_decimal_total) ... ok
+test_input_rows_are_not_modified (__main__.PaymentImportTests.test_input_rows_are_not_modified) ... ok
+test_invalid_amounts (__main__.PaymentImportTests.test_invalid_amounts) ... ok
+test_invalid_ids (__main__.PaymentImportTests.test_invalid_ids) ... ok
+test_maximum_batch_size (__main__.PaymentImportTests.test_maximum_batch_size) ... ok
+test_missing_fields (__main__.PaymentImportTests.test_missing_fields) ... ok
+test_prior_conflict_rolls_back (__main__.PaymentImportTests.test_prior_conflict_rolls_back) ... ok
+test_replay_of_prior_payment (__main__.PaymentImportTests.test_replay_of_prior_payment) ... ok
+test_valid_amount_forms (__main__.PaymentImportTests.test_valid_amount_forms) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.014s
+
+OK
+Exit code: 0

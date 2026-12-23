@@ -1,0 +1,13 @@
+✔ validates tasks and limit before running any task (2.31057ms)
+✔ returns an empty array for empty input and does not mutate tasks (4.596553ms)
+✔ enforces concurrency limit, startup order, immediate slot reuse, and result order (4.236931ms)
+✔ handles sync/async values and errors while preserving exact values and reasons (0.397655ms)
+✔ caps worker count to tasks.length when limit is MAX_SAFE_INTEGER (0.240978ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 57.676103

@@ -1,0 +1,13 @@
+Results: [
+  { status: 'fulfilled', value: 1 },
+  {
+    status: 'rejected',
+    reason: TypeError: task is not a function
+        at worker (/home/mrluke82/GitHub/LLM-Code-Evaluation/02-javascript-async-queue/model_b/runTasks.js:33:37)
+        at async Promise.all (index 0)
+        at async runTasks (/home/mrluke82/GitHub/LLM-Code-Evaluation/02-javascript-async-queue/model_b/runTasks.js:47:5)
+        at async main (/home/mrluke82/GitHub/LLM-Code-Evaluation/02-javascript-async-queue/diagnostic_array_mutation.js:19:25)
+  }
+]
+Task calls: 1
+Final array length: 1

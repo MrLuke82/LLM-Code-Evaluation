@@ -1,0 +1,15 @@
+✔ starts in order, respects the limit, refills a free slot (4.62074ms)
+✔ handles all four outcomes and preserves identity (0.434385ms)
+✔ calls each task exactly once, even with a huge limit (0.214707ms)
+✔ empty input gives an empty result (0.183278ms)
+✔ rejects invalid arguments (1.056968ms)
+✔ validates every entry before starting any task (0.308606ms)
+✔ does not modify the input and ignores later mutations (0.511923ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 54.908905

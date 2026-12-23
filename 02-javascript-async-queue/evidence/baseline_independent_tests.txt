@@ -1,0 +1,182 @@
+✔ empty queue (1.639695ms)
+✔ invalid task containers (0.663892ms)
+✖ invalid limits before invocation (0.723344ms)
+✖ invalid entries before invocation (5.61163ms)
+✖ serial execution and positional records (8.611374ms)
+✖ slot reuse, start order and maximum active count (0.998197ms)
+✖ mixed outcomes and reference identity (0.597044ms)
+✖ maximum safe limit and duplicate function references (0.379241ms)
+✖ frozen input remains unchanged (0.464082ms)
+✖ thenable resolution and rejection (0.268972ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 2
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 69.922912
+
+✖ failing tests:
+
+test at independent_tests.js:29:1
+✖ invalid limits before invocation (0.723344ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (TypeError).
+      at async TestContext.<anonymous> (/home/mrluke82/GitHub/LLM-Code-Evaluation/02-javascript-async-queue/independent_tests.js:32:9)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at independent_tests.js:38:1
+✖ invalid entries before invocation (5.61163ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (TypeError).
+      at async TestContext.<anonymous> (/home/mrluke82/GitHub/LLM-Code-Evaluation/02-javascript-async-queue/independent_tests.js:42:9)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at independent_tests.js:46:1
+✖ serial execution and positional records (8.611374ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    [
+  +   0,
+  +   1,
+  +   2
+  -   {
+  -     status: 'fulfilled',
+  -     value: 0
+  -   },
+  -   {
+  -     status: 'fulfilled',
+  -     value: 1
+  -   },
+  -   {
+  -     status: 'fulfilled',
+  -     value: 2
+  -   }
+    ]
+
+      at TestContext.<anonymous> (/home/mrluke82/GitHub/LLM-Code-Evaluation/02-javascript-async-queue/independent_tests.js:54:12)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 0, 1, 2 ],
+    expected: [ { status: 'fulfilled', value: 0 }, { status: 'fulfilled', value: 1 }, { status: 'fulfilled', value: 2 } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at independent_tests.js:58:1
+✖ slot reuse, start order and maximum active count (0.998197ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    [
+      0,
+      1,
+  +   2,
+  +   3,
+  +   4
+    ]
+
+      at TestContext.<anonymous> (/home/mrluke82/GitHub/LLM-Code-Evaluation/02-javascript-async-queue/independent_tests.js:75:16)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 0, 1, 2, 3, 4 ],
+    expected: [ 0, 1 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at independent_tests.js:93:1
+✖ mixed outcomes and reference identity (0.597044ms)
+  Error: sync
+      at TestContext.<anonymous> (/home/mrluke82/GitHub/LLM-Code-Evaluation/02-javascript-async-queue/independent_tests.js:94:44)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at independent_tests.js:113:1
+✖ maximum safe limit and duplicate function references (0.379241ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    [
+  +   1,
+  +   2,
+  +   3
+  -   {
+  -     status: 'fulfilled',
+  -     value: 1
+  -   },
+  -   {
+  -     status: 'fulfilled',
+  -     value: 2
+  -   },
+  -   {
+  -     status: 'fulfilled',
+  -     value: 3
+  -   }
+    ]
+
+      at TestContext.<anonymous> (/home/mrluke82/GitHub/LLM-Code-Evaluation/02-javascript-async-queue/independent_tests.js:116:12)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 1, 2, 3 ],
+    expected: [ { status: 'fulfilled', value: 1 }, { status: 'fulfilled', value: 2 }, { status: 'fulfilled', value: 3 } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at independent_tests.js:123:1
+✖ frozen input remains unchanged (0.464082ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    [
+  +   1,
+  +   2
+  -   {
+  -     status: 'fulfilled',
+  -     value: 1
+  -   },
+  -   {
+  -     status: 'fulfilled',
+  -     value: 2
+  -   }
+    ]
+
+      at TestContext.<anonymous> (/home/mrluke82/GitHub/LLM-Code-Evaluation/02-javascript-async-queue/independent_tests.js:126:12)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 1, 2 ],
+    expected: [ { status: 'fulfilled', value: 1 }, { status: 'fulfilled', value: 2 } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at independent_tests.js:130:1
+✖ thenable resolution and rejection (0.268972ms)
+  Symbol(reason)

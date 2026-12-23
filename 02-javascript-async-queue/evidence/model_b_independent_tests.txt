@@ -1,0 +1,18 @@
+✔ empty queue (1.40599ms)
+✔ invalid task containers (0.640126ms)
+✔ invalid limits before invocation (1.776094ms)
+✔ invalid entries before invocation (0.401713ms)
+✔ serial execution and positional records (9.606622ms)
+✔ slot reuse, start order and maximum active count (1.202605ms)
+✔ mixed outcomes and reference identity (0.266306ms)
+✔ maximum safe limit and duplicate function references (0.148162ms)
+✔ frozen input remains unchanged (0.254654ms)
+✔ thenable resolution and rejection (0.273209ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 61.145294
